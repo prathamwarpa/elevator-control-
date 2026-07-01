@@ -1,0 +1,728 @@
+$date
+	Mon Nov 10 14:16:58 2025
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module Elevator_Testbench $end
+$var wire 1 ! busy $end
+$var wire 4 " req_queue_string [4:1] $end
+$var wire 1 # door_open $end
+$var wire 1 $ direction $end
+$var wire 28 % dir_string [28:1] $end
+$var wire 2 & current_floor [1:0] $end
+$var parameter 32 ' DOOR_TIME $end
+$var parameter 32 ( FLOOR_BITS $end
+$var parameter 32 ) NUM_FLOORS $end
+$var reg 1 * clk $end
+$var reg 4 + req [3:0] $end
+$var reg 1 , reset $end
+$var reg 21 - state_string [21:1] $end
+$scope module DUT $end
+$var wire 1 ! busy $end
+$var wire 1 * clk $end
+$var wire 4 . req [3:0] $end
+$var wire 1 , reset $end
+$var wire 1 / fsm_stop_at_floor $end
+$var wire 1 0 fsm_start_move $end
+$var wire 1 1 fsm_start_door_timer $end
+$var wire 1 2 fsm_clear_req_only $end
+$var wire 1 3 dp_timer_done $end
+$var wire 1 4 dp_served_request $end
+$var wire 1 5 dp_request_pending $end
+$var wire 1 6 dp_next_up_req $end
+$var wire 1 7 dp_next_down_req $end
+$var wire 1 # door_open $end
+$var wire 1 $ direction $end
+$var wire 2 8 current_floor [1:0] $end
+$var parameter 32 9 DOOR_TIME $end
+$var parameter 32 : FLOOR_BITS $end
+$var parameter 32 ; NUM_FLOORS $end
+$var parameter 32 < TRAVEL_TIME $end
+$scope module DP $end
+$var wire 1 * clk $end
+$var wire 1 3 dp_timer_done $end
+$var wire 4 = req_downward_slice [3:0] $end
+$var wire 4 > req_in [3:0] $end
+$var wire 4 ? req_upward_slice [3:0] $end
+$var wire 1 , reset $end
+$var wire 1 / fsm_stop_at_floor $end
+$var wire 1 0 fsm_start_move $end
+$var wire 1 1 fsm_start_door_timer $end
+$var wire 1 2 fsm_clear_req_only $end
+$var wire 1 4 dp_served_request $end
+$var wire 1 5 dp_request_pending $end
+$var wire 1 6 dp_next_up_req $end
+$var wire 1 7 dp_next_down_req $end
+$var parameter 32 @ DOOR_TIME $end
+$var parameter 32 A FLOOR_BITS $end
+$var parameter 32 B NUM_FLOORS $end
+$var reg 1 C busy $end
+$var reg 2 D current_floor [1:0] $end
+$var reg 1 $ direction $end
+$var reg 3 E door_timer [2:0] $end
+$var reg 4 F request_queue [3:0] $end
+$upscope $end
+$scope module FSM $end
+$var wire 1 ! busy $end
+$var wire 1 * clk $end
+$var wire 2 G current_floor [1:0] $end
+$var wire 1 $ direction $end
+$var wire 1 7 dp_next_down_req $end
+$var wire 1 6 dp_next_up_req $end
+$var wire 1 5 dp_request_pending $end
+$var wire 1 4 dp_served_request $end
+$var wire 1 3 dp_timer_done $end
+$var wire 1 , reset $end
+$var parameter 3 H DOOR_OPEN $end
+$var parameter 32 I FLOOR_BITS $end
+$var parameter 3 J IDLE $end
+$var parameter 3 K MOVE_DOWN $end
+$var parameter 3 L MOVE_UP $end
+$var parameter 32 M NUM_FLOORS $end
+$var parameter 32 N TRAVEL_TIME $end
+$var parameter 3 O WAIT $end
+$var reg 3 P current_state [2:0] $end
+$var reg 1 # door_open $end
+$var reg 1 2 fsm_clear_req_only $end
+$var reg 1 1 fsm_start_door_timer $end
+$var reg 1 0 fsm_start_move $end
+$var reg 1 / fsm_stop_at_floor $end
+$var reg 3 Q next_state [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 O
+b1 N
+b100 M
+b1 L
+b10 K
+b0 J
+b10 I
+b11 H
+b100 B
+b10 A
+b11 @
+b1 <
+b100 ;
+b10 :
+b11 9
+b100 )
+b10 (
+b11 '
+$end
+#0
+$dumpvars
+b0 Q
+b0 P
+b0 G
+b0 F
+b0 E
+b0 D
+0C
+b0 ?
+b0 >
+b0 =
+b0 8
+07
+06
+05
+04
+03
+02
+01
+00
+0/
+b0 .
+b1000100110001000101 -
+1,
+b0 +
+0*
+b0 &
+b101010101010000 %
+1$
+0#
+b0 "
+0!
+$end
+#5000
+1*
+#10000
+0*
+0,
+#15000
+1*
+#20000
+0*
+b100 +
+b100 .
+b100 >
+#25000
+b1 Q
+16
+b100 ?
+15
+b100 "
+b100 F
+1*
+#30000
+0*
+b0 +
+b0 .
+b0 >
+#35000
+10
+x!
+b111110101010101010000 -
+b1 P
+1*
+#40000
+0*
+#45000
+b1 &
+b1 8
+b1 D
+b1 G
+1!
+1C
+1*
+#50000
+0*
+#55000
+06
+b0 ?
+b11 Q
+1/
+00
+14
+b10 &
+b10 8
+b10 D
+b10 G
+1*
+#60000
+0*
+#65000
+b100000100010101001110 -
+b100 Q
+11
+1#
+0/
+b11 P
+0!
+0C
+05
+04
+b0 "
+b0 F
+1*
+#70000
+0*
+#75000
+1#
+01
+b10100100101010100 -
+b11 E
+b100 P
+1*
+#80000
+0*
+#85000
+b10 E
+1*
+#90000
+0*
+#95000
+b0 Q
+12
+1#
+13
+b1 E
+1*
+#100000
+0*
+#105000
+0#
+02
+b1000100110001000101 -
+03
+b0 P
+b0 E
+1*
+#110000
+0*
+#115000
+1*
+#120000
+0*
+#125000
+1*
+#130000
+0*
+b1110 +
+b1110 .
+b1110 >
+#135000
+b11 Q
+17
+b10 =
+16
+b1000 ?
+15
+14
+b1110 "
+b1110 F
+1*
+#140000
+0*
+b0 +
+b0 .
+b0 >
+#145000
+b100 Q
+11
+1#
+b100000100010101001110 -
+b11 P
+1*
+#150000
+0*
+#155000
+1#
+01
+b10100100101010100 -
+b11 E
+b100 P
+1*
+#160000
+0*
+#165000
+b10 E
+1*
+#170000
+0*
+#175000
+b1 Q
+12
+1#
+13
+b1 E
+1*
+#180000
+0*
+#185000
+x!
+b111110101010101010000 -
+10
+0#
+02
+03
+b1 P
+04
+b1010 "
+b1010 F
+b0 E
+1*
+#190000
+0*
+#195000
+06
+b0 ?
+b11 Q
+1/
+00
+14
+b11 &
+b11 8
+b11 D
+b11 G
+1!
+1C
+1*
+#200000
+0*
+#205000
+b100000100010101001110 -
+b100 Q
+11
+1#
+0/
+b11 P
+0!
+0C
+04
+b10 "
+b10 F
+1*
+#210000
+0*
+#215000
+b100010011110101011101001110 %
+1#
+01
+b10100100101010100 -
+b11 E
+0$
+b100 P
+1*
+#220000
+0*
+#225000
+b10 E
+1*
+#230000
+0*
+#235000
+b10 Q
+12
+1#
+13
+b1 E
+1*
+#240000
+0*
+#245000
+10
+0#
+02
+x!
+b11110101011101001110 -
+03
+b10 P
+b0 E
+1*
+#250000
+0*
+#255000
+b10 &
+b10 8
+b10 D
+b10 G
+1!
+1C
+1*
+#260000
+0*
+#265000
+07
+b0 =
+b11 Q
+1/
+00
+14
+b1 &
+b1 8
+b1 D
+b1 G
+1*
+#270000
+0*
+#275000
+b100 Q
+11
+1#
+0/
+b100000100010101001110 -
+05
+04
+b0 "
+b0 F
+0!
+0C
+b11 P
+1*
+#280000
+0*
+#285000
+1#
+01
+b10100100101010100 -
+b100 P
+b11 E
+1*
+#290000
+0*
+#295000
+b10 E
+1*
+#300000
+0*
+#305000
+b0 Q
+12
+1#
+13
+b1 E
+1*
+#310000
+0*
+#315000
+03
+0#
+02
+b1000100110001000101 -
+b0 E
+b0 P
+1*
+#320000
+0*
+#325000
+1*
+#330000
+0*
+#335000
+1*
+#340000
+0*
+b1000 +
+b1000 .
+b1000 >
+#345000
+b10 Q
+16
+b1000 ?
+15
+b1000 "
+b1000 F
+1*
+#350000
+0*
+b0 +
+b0 .
+b0 >
+#355000
+b101010101010000 %
+10
+x!
+b11110101011101001110 -
+1$
+b10 P
+1*
+#360000
+0*
+b1 +
+b1 .
+b1 >
+#365000
+10
+17
+b1 =
+b10 &
+b10 8
+b10 D
+b10 G
+1!
+1C
+b1001 "
+b1001 F
+1*
+#370000
+0*
+b0 +
+b0 .
+b0 >
+#375000
+06
+b0 ?
+b11 Q
+1/
+00
+14
+b11 &
+b11 8
+b11 D
+b11 G
+1*
+#380000
+0*
+#385000
+b100000100010101001110 -
+b100 Q
+11
+1#
+0/
+b11 P
+0!
+0C
+04
+b1 "
+b1 F
+1*
+#390000
+0*
+#395000
+b100010011110101011101001110 %
+1#
+01
+b10100100101010100 -
+b11 E
+0$
+b100 P
+1*
+#400000
+0*
+#405000
+b10 E
+1*
+#410000
+0*
+#415000
+b10 Q
+12
+1#
+13
+b1 E
+1*
+#420000
+0*
+#425000
+10
+0#
+02
+x!
+b11110101011101001110 -
+03
+b10 P
+b0 E
+1*
+#430000
+0*
+#435000
+b10 &
+b10 8
+b10 D
+b10 G
+1!
+1C
+1*
+#440000
+0*
+#445000
+b1 &
+b1 8
+b1 D
+b1 G
+1*
+#450000
+0*
+#455000
+07
+b0 =
+b11 Q
+1/
+00
+14
+b0 &
+b0 8
+b0 D
+b0 G
+1*
+#460000
+0*
+#465000
+b100000100010101001110 -
+b100 Q
+11
+1#
+0/
+b11 P
+0!
+0C
+05
+04
+b0 "
+b0 F
+1*
+#470000
+0*
+#475000
+1#
+01
+b10100100101010100 -
+b11 E
+b100 P
+1*
+#480000
+0*
+#485000
+b10 E
+1*
+#490000
+0*
+#495000
+b0 Q
+12
+1#
+13
+b1 E
+1*
+#500000
+0*
+#505000
+0#
+02
+b1000100110001000101 -
+03
+b0 P
+b0 E
+1*
+#510000
+0*
+#515000
+1*
+#520000
+0*
+#525000
+1*
+#530000
+0*
+#535000
+1*
+#540000
+0*
+#545000
+1*
+#550000
+0*
+#555000
+1*
+#560000
+0*
+#565000
+1*
+#570000
+0*
+#575000
+1*
+#580000
+0*
+#585000
+1*
+#590000
+0*
+#595000
+1*
+#600000
+0*
+#605000
+1*
+#610000
+0*
+#615000
+1*
+#620000
+0*
+#625000
+1*
+#630000
+0*
+#635000
+1*
+#640000
+0*
